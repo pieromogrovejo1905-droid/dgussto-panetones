@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Canje Panetones D'gussto · Avance</title>
+<script src="config.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --accent:#3b47e0; --accent-soft:#eceefd; --lime:#7db843; --dg:#8a1c1c; --gold:#c8952e;
+  --bg:#f3f4fb; --card:#fff; --ink:#0b1f4d; --ink2:#4a5275; --muted:#7d84a3; --line:#e1e4f3; --grid:#eceef8;
+  --ok:#1d7a46; --ok-soft:#e6f4ec; --warn:#9a5800; --warn-soft:#fdf1df; --err:#b42318; --err-soft:#fdecea;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.gut{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+header{background:var(--accent);color:#fff;padding-block:calc(18px + env(safe-area-inset-top,0px)) 22px;position:relative;overflow:hidden}
+header::before{content:"";position:absolute;right:-60px;top:-90px;width:260px;height:260px;border-radius:50%;background:rgba(255,255,255,.08)}
+header::after{content:"";position:absolute;left:46%;bottom:-30px;width:56px;height:56px;border-radius:50%;background:var(--gold)}
+.hwrap{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;justify-content:space-between;position:relative;z-index:1}
+.brand{display:flex;align-items:center;gap:16px}
+.brand img{height:42px;display:block}
+.brand .sep{width:1px;height:42px;background:rgba(255,255,255,.4)}
+.dgbox{background:#fff;border-radius:10px;padding:7px 11px;font:800 18px/1 Georgia,"Times New Roman",serif;color:var(--dg)}
+.kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
+.brand b{font:700 22px/1.15 system-ui,sans-serif;display:block;letter-spacing:-.01em}
+.badge-int{display:inline-block;font:600 11px system-ui;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#0b1f4d;border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:middle}
+.hright{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(255,255,255,.14);padding:5px 12px;border-radius:99px;color:#fff}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--lime)}
+.hbtn{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:99px;padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
+.filters{position:sticky;top:0;z-index:5;background:var(--bg);padding-block:12px 10px;border-bottom:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px;flex-wrap:wrap}
+.seg button{border:0;background:none;font:inherit;padding:7px 12px;border-radius:7px;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+select,input[type=date],input[type=text],input[type=password]{font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.sp{flex:1}
+.tbtn{font:inherit;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.tbtn:hover{border-color:var(--accent)}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fnote{color:var(--muted);font-size:12.5px;margin-top:6px}
+main{padding-block:14px 40px}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-bottom:12px}
+@media (max-width:1100px){.kpis{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:560px){.kpis{grid-template-columns:repeat(2,1fr)}.kpi .v{font-size:24px!important}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:0}
+.kpi .l{color:var(--ink2);font-size:13px}
+.kpi .v{font:700 30px/1.15 system-ui,sans-serif;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi .v small{font-size:14px;color:var(--muted);font-weight:500}
+.kpi .s{color:var(--muted);font-size:12.5px;margin-top:4px}
+.kpi.alert{border-color:var(--warn);background:var(--warn-soft)}
+.bar{height:6px;border-radius:99px;background:var(--line);margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--lime)}
+.grid2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;min-width:0}
+.card h2{font:700 16px/1.3 system-ui,sans-serif;margin:0 0 2px}
+.card .sub{color:var(--muted);font-size:12.5px;margin-bottom:12px}
+.chart{position:relative;height:270px}
+.tw{overflow-x:auto}
+.scroll{max-height:480px;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-weight:600;color:var(--ink2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap;background:var(--card);position:sticky;top:0}
+td{padding:9px 10px;border-bottom:1px solid var(--grid);vertical-align:middle;white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:last-child td{border-bottom:0}
+tfoot td{font-weight:700;border-top:1px solid var(--line)}
+td small{display:block;color:var(--muted);font-size:12px}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.err{background:var(--err-soft);color:var(--err)} .chip.mut{background:var(--grid);color:var(--ink2)}
+.low{color:var(--err);font-weight:700}
+a.lk{color:var(--accent);text-decoration:none;font-weight:600}
+.vbtn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:4px 8px;cursor:pointer;margin-left:4px}
+.vbtn.ok{border-color:var(--ok);color:var(--ok)} .vbtn.err{border-color:var(--err);color:var(--err)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gal a{display:block;text-decoration:none;color:var(--ink2);font-size:12px}
+.gal img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;background:var(--grid);display:block;margin-bottom:4px}
+.empty{color:var(--muted);text-align:center;padding:24px}
+/* login */
+.login{min-height:100vh;display:grid;place-items:center;background:var(--accent);padding:24px 16px}
+.lbox{width:100%;max-width:400px;background:#fff;border-radius:18px;padding:24px;box-shadow:0 10px 40px rgba(11,31,77,.2)}
+.lbox h1{margin:12px 0 4px;font-size:22px}
+.lbox p{margin:0 0 14px;color:var(--ink2)}
+.lbox label{display:block;font-weight:600;font-size:13.5px;margin:12px 0 6px;color:var(--ink2)}
+.lbox input{width:100%;font-size:16px;padding:11px}
+.lbox button{width:100%;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:13px;margin-top:16px;cursor:pointer}
+.lerr{background:var(--err-soft);color:var(--err);padding:9px 12px;border-radius:10px;margin-top:12px}
+.lhint{color:var(--muted);font-size:12.5px;margin-top:10px}
+.loading{padding:60px;text-align:center;color:var(--muted)}
+@media print{.filters,.hbtn,.vbtn,#bCsv,#bPrint{display:none!important}body{background:#fff}.card,.kpi{break-inside:avoid}}
+</style>
+</head>
+<body>
+
+<section class="login" id="vLogin" hidden>
+  <form class="lbox" id="fLogin">
+    <div style="display:flex;align-items:center;gap:12px"><img src="img/free-azul.png" alt="Free" style="height:34px"><span class="dgbox" style="border:1px solid var(--line)">D'gussto</span></div>
+    <h1 id="lTit">Canje Panetones D'gussto</h1>
+    <p id="lSub">Avance de la campaña en vivo</p>
+    <label for="lU">Usuario</label><input id="lU" type="text" autocomplete="username" autocapitalize="none">
+    <label for="lC">Contraseña</label><input id="lC" type="password" autocomplete="current-password">
+    <div class="lerr" id="lErr" hidden></div>
+    <button id="lBtn" type="submit">Ingresar</button>
+    <div class="lhint" id="lHint" hidden></div>
+  </form>
+</section>
+
+<div id="vDash" hidden>
+<header class="gut">
+  <div class="wrap hwrap">
+    <div class="brand"><img src="img/free-blanco.png" alt="Free"><span class="sep"></span><span class="dgbox">D'gussto</span>
+      <div><span class="kick">Free × D'gussto</span><b>Canje Panetones<span class="badge-int" id="bInt" hidden>Interno Free</span></b></div></div>
+    <div class="hright"><span class="pill"><i></i><span id="hUpd">Cargando…</span></span><button class="hbtn" id="bRef">Actualizar</button><button class="hbtn" id="bOut">Salir</button></div>
+  </div>
+</header>
+<div class="filters gut">
+  <div class="wrap">
+    <div class="frow">
+      <div class="seg" id="fPer"><button data-p="hoy">Hoy</button><button data-p="ayer">Ayer</button><button data-p="7d">7 días</button><button data-p="camp" class="on">Campaña</button><button data-p="rango">Rango</button></div>
+      <span id="fRango" hidden><input type="date" id="fDe"> – <input type="date" id="fA"></span>
+      <select id="fPunto"><option value="">Todos los puntos</option></select>
+      <span class="sp"></span>
+      <button class="tbtn" id="bCsv">Descargar Excel (CSV)</button><button class="tbtn" id="bPrint">Imprimir / PDF</button>
+    </div>
+    <div class="fnote" id="fNote"></div>
+  </div>
+</div>
+<main class="gut"><div class="wrap">
+  <div class="kpis" id="kpis"></div>
+  <div class="grid2">
+    <div class="card"><h2>Canjes por día</h2><div class="sub">Canjes contra la meta diaria de todos los puntos con actividad</div><div class="chart"><canvas id="chDia"></canvas></div></div>
+    <div class="card"><h2>Premios entregados</h2><div class="sub">Unidades en el periodo</div><div class="chart"><canvas id="chPrem"></canvas></div></div>
+  </div>
+  <div class="card" id="cEquipo" hidden><h2>Equipo en campo · hoy</h2><div class="sub" id="eqSub"></div><div class="tw"><table id="tEquipo"></table></div></div>
+  <div class="card"><h2>Avance por punto</h2><div class="sub">Meta = días con actividad × meta diaria por punto</div><div class="tw"><table id="tPunto"></table></div></div>
+  <div class="card"><h2>Stock de premios por punto</h2><div class="sub">Cargado − entregado (toda la campaña). En rojo: quedan pocos.</div><div class="tw"><table id="tStock"></table></div></div>
+  <div class="card"><h2>Detalle de canjes</h2><div class="sub" id="cjSub"></div><div class="tw scroll"><table id="tCanjes"></table></div></div>
+  <div class="card" id="cInv" hidden><h2>Movimientos de premios</h2><div class="sub">Ingresos y ajustes cargados por el supervisor o coordinador</div><div class="tw scroll"><table id="tInv"></table></div></div>
+  <div class="card" id="cInc"><h2>Incidencias</h2><div class="sub" id="incSub"></div><div class="tw scroll"><table id="tInc"></table></div></div>
+  <div class="card"><h2>Evidencias · boletas</h2><div class="sub">Las 24 más recientes del periodo</div><div class="gal" id="gal"></div></div>
+</div></main>
+</div>
+
+<div class="loading" id="vLoad">Cargando…</div>
+
+<script>
+const C = window.DG, DEMO = !C.API_URL, INTERNO = new URLSearchParams(location.search).has('interno');
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => Number(n || 0).toLocaleString('es-PE');
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const hoyL = (d = 0) => new Date(Date.now() - d * 864e5).toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
+const fCorta = f => { const [y, m, d] = f.split('-'); return `${d}/${m}`; };
+const KEY = INTERNO ? 'dg:ci' : 'dg:k';
+let D = null, per = 'camp', charts = {};
+
+/* ---------- acceso ---------- */
+async function post(body) { const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) }); return r.json(); }
+function verLogin(msg) {
+  $('#vLoad').hidden = true; $('#vDash').hidden = true; $('#vLogin').hidden = false;
+  $('#lTit').textContent = INTERNO ? 'Back Office · Free' : "Canje Panetones D'gussto";
+  $('#lSub').textContent = INTERNO ? 'Entra con tu usuario de supervisor o coordinador' : 'Avance de la campaña en vivo';
+  $('#lHint').hidden = !DEMO; $('#lHint').innerHTML = `Demo: usuario <b>${INTERNO ? 'supervisor' : 'dgussto'}</b> · contraseña <b>${C.DEMO_CLAVE}</b>`;
+  $('#lErr').hidden = !msg; $('#lErr').textContent = msg || '';
+}
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault();
+  const usuario = $('#lU').value.trim(), clave = $('#lC').value.trim();
+  if (!usuario || !clave) return verLogin('Escribe usuario y contraseña.');
+  if (DEMO) {
+    const ok = clave.toLowerCase() === C.DEMO_CLAVE && (INTERNO ? /^(supervisor|coordinador)$/i.test(usuario) : /^dgussto$/i.test(usuario));
+    if (!ok) return verLogin('Usuario o contraseña incorrectos.');
+    localStorage.setItem(KEY, JSON.stringify(INTERNO ? { usuario, clave } : 'demo')); return cargar();
+  }
+  $('#lBtn').disabled = true; $('#lBtn').textContent = 'Ingresando…';
+  try {
+    if (INTERNO) {
+      const r = await post({ tipo: 'datos_interno', usuario, clave });
+      if (!r.ok) return verLogin(r.error || 'Usuario o contraseña incorrectos.');
+      localStorage.setItem(KEY, JSON.stringify({ usuario, clave })); D = r; mostrar();
+    } else {
+      const r = await post({ tipo: 'login_cliente', usuario, clave });
+      if (!r.ok) return verLogin(r.error || 'Usuario o contraseña incorrectos.');
+      localStorage.setItem(KEY, JSON.stringify(r.k)); cargar();
+    }
+  } catch (x) { verLogin('No hay conexión. Intenta de nuevo.'); }
+  finally { $('#lBtn').disabled = false; $('#lBtn').textContent = 'Ingresar'; }
+});
+$('#bOut').onclick = () => { localStorage.removeItem(KEY); verLogin(); };
+$('#bRef').onclick = () => cargar();
+
+async function cargar() {
+  let cred = null; try { cred = JSON.parse(localStorage.getItem(KEY)); } catch (e) { }
+  const k = new URLSearchParams(location.search).get('k');
+  if (!INTERNO && k) cred = k;
+  if (!cred) return verLogin();
+  $('#hUpd').textContent = 'Actualizando…';
+  try {
+    if (DEMO) D = demo();
+    else if (INTERNO) { D = await post({ tipo: 'datos_interno', usuario: cred.usuario, clave: cred.clave }); }
+    else { const r = await fetch(C.API_URL + '?action=data&k=' + encodeURIComponent(cred)); D = await r.json(); }
+    if (!D.ok) { localStorage.removeItem(KEY); return verLogin(D.error || 'Vuelve a ingresar.'); }
+    mostrar();
+  } catch (x) { if (D) { $('#hUpd').textContent = 'Sin conexión · datos anteriores'; } else verLogin('No hay conexión. Intenta de nuevo.'); }
+}
+
+/* ---------- filtros ---------- */
+function rango() {
+  const ini = D.fecha_inicio || (D.canjes.map(c => c.fecha).sort()[0] || hoyL());
+  if (per === 'hoy') return [hoyL(), hoyL()];
+  if (per === 'ayer') return [hoyL(1), hoyL(1)];
+  if (per === '7d') return [hoyL(6), hoyL()];
+  if (per === 'rango') return [$('#fDe').value || ini, $('#fA').value || hoyL()];
+  return [ini, hoyL()];
+}
+$('#fPer').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; per = b.dataset.p; [...$('#fPer').children].forEach(x => x.classList.toggle('on', x === b)); $('#fRango').hidden = per !== 'rango'; pintar(); });
+['#fDe', '#fA', '#fPunto'].forEach(s => $(s).addEventListener('change', pintar));
+const puntoDe = id => (D.puntos || C.PUNTOS).find(p => p.id === id) || { id, mercado: id, cliente: '', direccion: '' };
+const nomPunto = id => { const p = puntoDe(id); return `${p.mercado}${p.direccion ? ' · ' + p.direccion : ''}`; };
+
+/* ---------- pintar ---------- */
+function mostrar() {
+  $('#vLoad').hidden = true; $('#vLogin').hidden = true; $('#vDash').hidden = false;
+  $('#bInt').hidden = !INTERNO; $('#cEquipo').hidden = !INTERNO; $('#cInv').hidden = !INTERNO; $('#cInc').hidden = !INTERNO;
+  document.title = (INTERNO ? 'Interno Free · ' : '') + "Canje Panetones D'gussto";
+  const sel = $('#fPunto'), v = sel.value;
+  sel.innerHTML = '<option value="">Todos los puntos</option>' + D.puntos.map(p => `<option value="${esc(p.id)}">${esc(nomPunto(p.id))} · ${esc(p.cliente)}</option>`).join('');
+  sel.value = v;
+  $('#hUpd').textContent = (DEMO ? 'Demo · ' : 'En vivo · ') + 'act. ' + (D.generado || '').slice(11, 16);
+  pintar();
+}
+function filtrados() {
+  const [de, a] = rango(), pu = $('#fPunto').value;
+  const f = r => r.fecha >= de && r.fecha <= a && (!pu || r.punto === pu);
+  return { de, a, pu, canjes: D.canjes.filter(f), inc: (D.incidencias || []).filter(f), asis: (D.asistencia || []).filter(f) };
+}
+function pintar() {
+  if (!D) return;
+  const F = filtrados(), cj = F.canjes, meta = D.meta || C.META_DIARIA;
+  $('#fNote').textContent = `${F.de === F.a ? fCorta(F.de) : fCorta(F.de) + ' al ' + fCorta(F.a)} · ${F.pu ? nomPunto(F.pu) : D.puntos.length + ' puntos'} · meta ${meta} canjes por punto al día`;
+  const sum = (arr, k) => arr.reduce((s, x) => s + (Number(x[k]) || 0), 0);
+  const pan = sum(cj, 'panetones'), mant = sum(cj, 'mantequilleras'), cuch = sum(cj, 'cuchillos');
+  const cocoa = sum(cj.filter(c => c.sabor !== 'Café'), 'sobres'), cafe = sum(cj.filter(c => c.sabor === 'Café'), 'sobres');
+  // meta: por cada punto, días en que tuvo actividad (canje o asistencia)
+  const diasPunto = {};
+  cj.concat(F.asis).forEach(r => { (diasPunto[r.punto] = diasPunto[r.punto] || new Set()).add(r.fecha); });
+  const metaTot = Object.values(diasPunto).reduce((s, d) => s + d.size * meta, 0);
+  const hoy = hoyL();
+  const activos = INTERNO ? new Set((D.asistencia || []).filter(r => r.fecha === hoy && r.marca === 'Entrada').map(r => r.punto)) : new Set(D.activos_hoy || []);
+  const porVal = cj.filter(c => (c.validacion || 'Pendiente') === 'Pendiente').length, obs = cj.filter(c => c.validacion === 'Observado').length;
+  const k = [
+    ['Canjes', fmt(cj.length), `de ${fmt(metaTot)} de meta`, pct(cj.length, metaTot)],
+    ['Panetones vendidos', fmt(pan), cj.length ? `${(pan / cj.length).toFixed(1)} por canje` : '—'],
+    ['Cumplimiento de meta', pct(cj.length, metaTot) + '<small>%</small>', `${Object.keys(diasPunto).length} puntos con actividad`, pct(cj.length, metaTot)],
+    ['Puntos activos hoy', `${activos.size}<small> /${D.puntos.length}</small>`, 'Con entrada marcada hoy'],
+    ['Premios entregados', fmt(mant + cuch + cocoa + cafe), `${fmt(mant)} mantequ. · ${fmt(cuch)} cuch. · ${fmt(cocoa + cafe)} sobres`],
+    INTERNO ? ['Por validar', fmt(porVal), obs ? `${obs} observados` : 'Sin observados', null, porVal > 0] : ['Validados por Free', pct(cj.length - porVal, cj.length) + '<small>%</small>', `${fmt(porVal)} en revisión`],
+  ];
+  $('#kpis').innerHTML = k.map(([l, v, s, b, al]) => `<div class="kpi${al ? ' alert' : ''}"><div class="l">${l}</div><div class="v">${v}</div><div class="s">${s}</div>${b !== undefined && b !== null ? `<div class="bar"><i style="width:${Math.min(100, b)}%"></i></div>` : ''}</div>`).join('');
+
+  // gráfico por día
+  const dias = []; for (let d = new Date(F.de + 'T12:00:00'); d.toISOString().slice(0, 10) <= F.a; d.setDate(d.getDate() + 1)) dias.push(d.toISOString().slice(0, 10));
+  const porDia = dias.map(f => cj.filter(c => c.fecha === f).length);
+  const metaDia = dias.map(f => { let n = 0; Object.values(diasPunto).forEach(s => { if (s.has(f)) n++; }); return n * meta; });
+  grafico('chDia', { type: 'bar', data: { labels: dias.map(fCorta), datasets: [
+    { label: 'Canjes', data: porDia, backgroundColor: '#3b47e0', borderRadius: 6, order: 2 },
+    { label: 'Meta', data: metaDia, type: 'line', borderColor: '#c8952e', backgroundColor: '#c8952e', borderDash: [6, 4], pointRadius: 0, tension: 0, order: 1 }] },
+    options: { maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eceef8' } }, x: { grid: { display: false } } } } });
+  grafico('chPrem', { type: 'bar', data: { labels: ['Mantequilleras', 'Cuchillos', 'Cocoa 10 g', 'Café'], datasets: [{ data: [mant, cuch, cocoa, cafe], backgroundColor: ['#8a1c1c', '#4a5275', '#c8952e', '#3b47e0'], borderRadius: 6 }] },
+    options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: '#eceef8' } }, y: { grid: { display: false } } } } });
+
+  // por punto
+  const st = D.stock || {}, bajo = (id, k) => st[id] && st[id][k] && st[id][k].stock <= (C.STOCK_BAJO[k] || 0);
+  const filas = D.puntos.filter(p => !F.pu || p.id === F.pu).map(p => {
+    const c = cj.filter(x => x.punto === p.id), d = diasPunto[p.id] ? diasPunto[p.id].size : 0;
+    return { p, n: c.length, pan: sum(c, 'panetones'), meta: d * meta, mant: sum(c, 'mantequilleras'), cuch: sum(c, 'cuchillos'),
+      cocoa: sum(c.filter(x => x.sabor !== 'Café'), 'sobres'), cafe: sum(c.filter(x => x.sabor === 'Café'), 'sobres'), dias: d };
+  }).sort((a, b) => b.n - a.n);
+  const tot = filas.reduce((t, f) => { ['n', 'pan', 'meta', 'mant', 'cuch', 'cocoa', 'cafe'].forEach(k => t[k] = (t[k] || 0) + f[k]); return t; }, {});
+  $('#tPunto').innerHTML = `<thead><tr><th>Punto</th><th class="n">Días</th><th class="n">Canjes</th><th class="n">Meta</th><th class="n">% meta</th><th class="n">Panetones</th><th class="n">Mantequ.</th><th class="n">Cuchillos</th><th class="n">Cocoa</th><th class="n">Café</th>${INTERNO ? '' : '<th>Hoy</th>'}</tr></thead><tbody>` +
+    filas.map(f => `<tr><td>${esc(nomPunto(f.p.id))}<small>${esc(f.p.cliente)}</small></td><td class="n">${f.dias}</td><td class="n"><b>${fmt(f.n)}</b></td><td class="n">${fmt(f.meta)}</td><td class="n">${f.meta ? `<span class="chip ${pct(f.n, f.meta) >= 100 ? 'ok' : pct(f.n, f.meta) >= 70 ? 'warn' : 'err'}">${pct(f.n, f.meta)}%</span>` : '—'}</td><td class="n">${fmt(f.pan)}</td><td class="n">${fmt(f.mant)}</td><td class="n">${fmt(f.cuch)}</td><td class="n">${fmt(f.cocoa)}</td><td class="n">${fmt(f.cafe)}</td>${INTERNO ? '' : `<td>${activos.has(f.p.id) ? '<span class="chip ok">Activa</span>' : '<span class="chip mut">Inactiva</span>'}</td>`}</tr>`).join('') +
+    `</tbody><tfoot><tr><td>Total</td><td></td><td class="n">${fmt(tot.n)}</td><td class="n">${fmt(tot.meta)}</td><td class="n">${pct(tot.n, tot.meta)}%</td><td class="n">${fmt(tot.pan)}</td><td class="n">${fmt(tot.mant)}</td><td class="n">${fmt(tot.cuch)}</td><td class="n">${fmt(tot.cocoa)}</td><td class="n">${fmt(tot.cafe)}</td>${INTERNO ? '' : '<td></td>'}</tr></tfoot>`;
+
+  // stock
+  $('#tStock').innerHTML = `<thead><tr><th>Punto</th>${C.ITEMS.map(i => `<th class="n">${i.n}<br><span style="font-weight:400;text-transform:none">cargado / entregado / queda</span></th>`).join('')}</tr></thead><tbody>` +
+    D.puntos.filter(p => !F.pu || p.id === F.pu).map(p => `<tr><td>${esc(nomPunto(p.id))}<small>${esc(p.cliente)}</small></td>${C.ITEMS.map(i => { const s = (st[p.id] || {})[i.k] || { ingreso: 0, entregado: 0, stock: 0 }; return `<td class="n">${fmt(s.ingreso)} / ${fmt(s.entregado)} / <span class="${bajo(p.id, i.k) ? 'low' : ''}"><b>${fmt(s.stock)}</b></span></td>`; }).join('')}</tr>`).join('') + '</tbody>';
+
+  // equipo (interno)
+  if (INTERNO) {
+    const hi = D.hora_ingreso || '09:00', [hh, mm] = hi.split(':').map(Number), limite = hh * 60 + mm + 10;
+    const aHoy = (D.asistencia || []).filter(r => r.fecha === hoy);
+    const eq = (D.equipo || []).filter(e => e.punto);
+    $('#eqSub').textContent = `Hora de ingreso ${hi} · tarde después de 10 minutos · meta ${meta} canjes`;
+    $('#tEquipo').innerHTML = '<thead><tr><th>Impulsadora</th><th>Punto</th><th>Entrada</th><th>Salida</th><th class="n">Canjes hoy</th><th>Último canje</th><th>Contacto</th></tr></thead><tbody>' +
+      eq.map(e => {
+        const ent = aHoy.find(r => r.punto === e.punto && r.marca === 'Entrada'), sal = aHoy.find(r => r.punto === e.punto && r.marca === 'Salida');
+        const ch = D.canjes.filter(c => c.punto === e.punto && c.fecha === hoy), ult = ch.map(c => c.hora).sort().pop();
+        const min = ent ? Number(ent.hora.split(':')[0]) * 60 + Number(ent.hora.split(':')[1]) : null;
+        const cel = String(e.celular || '').replace(/\D/g, ''), wa = cel ? (cel.length === 9 ? '51' + cel : cel) : '';
+        return `<tr><td>${esc(e.nombre)}</td><td>${esc(nomPunto(e.punto))}</td><td>${ent ? `<span class="chip ${min > limite ? 'warn' : 'ok'}">${ent.hora}${min > limite ? ' · tarde' : ''}</span>${ent.foto ? ` <a class="lk" href="${esc(ent.foto)}" target="_blank" rel="noopener">selfie</a>` : ''}` : '<span class="chip err">Sin marcar</span>'}</td><td>${sal ? sal.hora : '—'}</td><td class="n"><b>${ch.length}</b> / ${meta}</td><td>${ult || '—'}</td><td>${cel ? `<a class="lk" href="tel:${cel}">Llamar</a> · <a class="lk" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : '<small>Sin celular</small>'}</td></tr>`;
+      }).join('') + '</tbody>';
+  }
+
+  // detalle de canjes
+  const est = c => { const v = c.validacion || 'Pendiente'; return v === 'Válido' ? '<span class="chip ok">Válido</span>' : v === 'Observado' ? '<span class="chip err">Observado</span>' : `<span class="chip warn">${INTERNO ? 'Pendiente' : 'En revisión por Free'}</span>`; };
+  const ord = cj.slice().sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+  $('#cjSub').textContent = `${fmt(cj.length)} canjes · los más recientes primero`;
+  $('#tCanjes').innerHTML = ord.length ? `<thead><tr><th>Fecha</th><th>Punto</th><th>Comprador</th><th class="n">Panetones</th><th>Premio</th><th>Boleta</th><th>Estado</th>${INTERNO ? '<th>Impulsadora</th><th>Validar</th>' : ''}</tr></thead><tbody>` +
+    ord.slice(0, 500).map(c => `<tr><td>${fCorta(c.fecha)} ${esc(c.hora)}</td><td>${esc(nomPunto(c.punto))}</td><td>${esc(c.comprador || '—')}${INTERNO && c.nota ? `<small>${esc(c.nota)}</small>` : ''}</td><td class="n"><b>${fmt(c.panetones)}</b></td><td>${premioTxt(c)}<small>${esc(c.niveles || '')}</small></td><td>${c.foto_boleta ? `<a class="lk" href="${esc(c.foto_boleta)}" target="_blank" rel="noopener">Ver</a>` : '—'}</td><td>${est(c)}${INTERNO && c.nota_validacion ? `<small>${esc(c.nota_validacion)}</small>` : ''}</td>${INTERNO ? `<td>${esc(c.impulsadora)}</td><td><button class="vbtn ok" data-v="Válido" data-id="${esc(c.id)}">Válido</button><button class="vbtn err" data-v="Observado" data-id="${esc(c.id)}">Observar</button></td>` : ''}</tr>`).join('') + '</tbody>'
+    : '<tbody><tr><td class="empty">Sin canjes en este periodo.</td></tr></tbody>';
+
+  // inventario (interno)
+  if (INTERNO) {
+    const inv = (D.inventario || []).filter(r => !F.pu || r.punto === F.pu).slice().reverse();
+    const nIt = k => (C.ITEMS.find(i => i.k === k) || { n: k }).n;
+    $('#tInv').innerHTML = inv.length ? '<thead><tr><th>Fecha</th><th>Punto</th><th>Movimiento</th><th>Premio</th><th class="n">Cantidad</th><th>Registró</th><th>Nota</th></tr></thead><tbody>' +
+      inv.map(r => `<tr><td>${fCorta(r.fecha)} ${esc(r.hora)}</td><td>${esc(nomPunto(r.punto))}</td><td>${r.movimiento === 'Ajuste' ? '<span class="chip warn">Ajuste</span>' : '<span class="chip ok">Ingreso</span>'}</td><td>${esc(nIt(r.item))}</td><td class="n"><b>${fmt(r.cantidad)}</b></td><td>${esc(r.registrado_por)}</td><td>${esc(r.nota)}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td class="empty">Todavía no se han cargado premios. Se cargan desde la app con el usuario de supervisor o coordinador (botón "Cargar premios").</td></tr></tbody>';
+    const inc = F.inc.slice().sort((a, b) => (b.fecha + b.hora).localeCompare(a.fecha + a.hora));
+    $('#incSub').textContent = `${inc.length} en el periodo`;
+    $('#tInc').innerHTML = inc.length ? '<thead><tr><th>Fecha</th><th>Punto</th><th>Tipo</th><th>Detalle</th><th>Foto</th><th>Impulsadora</th></tr></thead><tbody>' +
+      inc.map(r => `<tr><td>${fCorta(r.fecha)} ${esc(r.hora)}</td><td>${esc(nomPunto(r.punto))}</td><td>${esc(r.tipo_incidencia)}</td><td style="white-space:normal;min-width:220px">${esc(r.detalle)}</td><td>${r.foto ? `<a class="lk" href="${esc(r.foto)}" target="_blank" rel="noopener">Ver</a>` : '—'}</td><td>${esc(r.impulsadora)}</td></tr>`).join('') + '</tbody>'
+      : '<tbody><tr><td class="empty">Sin incidencias en este periodo.</td></tr></tbody>';
+  }
+
+  // galería
+  const conFoto = ord.filter(c => c.foto_boleta).slice(0, 24);
+  $('#gal').innerHTML = conFoto.length ? conFoto.map(c => `<a href="${esc(c.foto_boleta)}" target="_blank" rel="noopener"><img loading="lazy" alt="Boleta" src="${esc(miniatura(c.foto_boleta))}">${fCorta(c.fecha)} ${esc(c.hora)} · ${esc(puntoDe(c.punto).mercado)} · ${c.panetones} pan.</a>`).join('')
+    : '<p class="empty">Sin fotos en este periodo.</p>';
+}
+function premioTxt(c) {
+  const p = [];
+  if (Number(c.mantequilleras)) p.push(`${c.mantequilleras} mantequ.`);
+  if (Number(c.cuchillos)) p.push(`${c.cuchillos} cuch.`);
+  if (Number(c.sobres)) p.push(`${c.sobres} ${c.sabor === 'Café' ? 'café' : 'cocoa'}`);
+  return p.join(' · ') || '—';
+}
+function miniatura(url) { const m = String(url).match(/\/d\/([\w-]+)/); return m ? `https://drive.google.com/thumbnail?id=${m[1]}&sz=w320` : url; }
+function grafico(id, cfg) { if (!window.Chart) return; if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
+
+/* ---------- validar (interno) ---------- */
+$('#tCanjes').addEventListener('click', async e => {
+  const b = e.target.closest('.vbtn'); if (!b) return;
+  const estado = b.dataset.v, id = b.dataset.id;
+  let nota = '';
+  if (estado === 'Observado') { nota = prompt('¿Por qué se observa este canje? (ej. boleta ilegible, no coincide la cantidad)'); if (!nota) return; }
+  const c = D.canjes.find(x => x.id === id);
+  if (DEMO) { c.validacion = estado; c.nota_validacion = nota; return pintar(); }
+  const cred = JSON.parse(localStorage.getItem(KEY));
+  b.disabled = true;
+  try {
+    const r = await post({ tipo: 'validar', usuario: cred.usuario, clave: cred.clave, id, estado, nota });
+    if (!r.ok) { alert(r.error); return; }
+    c.validacion = estado; c.nota_validacion = nota; pintar();
+  } catch (x) { alert('No hay conexión. Intenta de nuevo.'); } finally { b.disabled = false; }
+});
+
+/* ---------- exportar ---------- */
+$('#bPrint').onclick = () => print();
+$('#bCsv').onclick = () => {
+  const F = filtrados();
+  const cols = ['fecha', 'hora', 'mercado', 'punto', 'cliente_mayorista', 'comprador', 'panetones', 'sabor', 'niveles', 'mantequilleras', 'cuchillos', 'sobres', 'validacion', 'foto_boleta'].concat(INTERNO ? ['impulsadora', 'nota', 'validado_por', 'nota_validacion', 'lat', 'lng'] : []);
+  const q = v => { const s = String(v ?? ''); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const rows = F.canjes.map(c => cols.map(k => q(k === 'mercado' ? puntoDe(c.punto).mercado : k === 'cliente_mayorista' ? (c.cliente_mayorista || puntoDe(c.punto).cliente) : c[k])).join(';'));
+  const blob = new Blob(['﻿' + cols.join(';') + '\n' + rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = `canjes-dgussto_${F.de}_${F.a}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+};
+
+/* ---------- datos de demo ---------- */
+function demo() {
+  let s = 7; const rnd = () => (s = (s * 9301 + 49297) % 233280) / 233280;
+  const canjes = [], asistencia = [], inventario = [], incidencias = [];
+  const stock = {};
+  C.PUNTOS.forEach(p => { stock[p.id] = { mantequillera: 30, cuchillo: 80, cocoa: 250, cafe: 250 }; C.ITEMS.forEach(i => inventario.push({ fecha: hoyL(5), hora: '08:30', punto: p.id, item: i.k, cantidad: stock[p.id][i.k], movimiento: 'Ingreso', registrado_por: 'Supervisor', nota: 'Carga inicial' })); });
+  for (let d = 5; d >= 0; d--) {
+    const f = hoyL(d);
+    C.PUNTOS.forEach((p, ip) => {
+      if (d === 0 && ip % 4 === 3) return;
+      const ent = rnd() < .2 ? `09:${String(12 + Math.floor(rnd() * 30))}` : `08:${String(40 + Math.floor(rnd() * 20))}`;
+      asistencia.push({ fecha: f, hora: ent, punto: p.id, marca: 'Entrada', impulsadora: 'Impulsadora ' + p.mercado, foto: '' });
+      const n = d === 0 ? Math.floor(rnd() * 7) : 5 + Math.floor(rnd() * 9);
+      for (let i = 0; i < n; i++) {
+        const r = rnd(), pan = r < .35 ? 1 : r < .7 ? 2 + Math.floor(rnd() * 4) : r < .92 ? 6 : 7 + Math.floor(rnd() * 10);
+        const pr = C.calcular(pan), sabor = rnd() < .55 ? 'Cocoa' : 'Café';
+        const v = d > 1 ? (rnd() < .93 ? 'Válido' : 'Observado') : 'Pendiente';
+        canjes.push({ id: f + p.id + i, fecha: f, hora: `${String(10 + Math.floor(i * 8 / Math.max(n, 1))).padStart(2, '0')}:${String(Math.floor(rnd() * 60)).padStart(2, '0')}`, punto: p.id, impulsadora: 'Impulsadora ' + p.mercado,
+          comprador: ['Bodega Rosita', 'Minimarket Don Lucho', 'Bodega El Sol', 'Abarrotes Sra. Juana', ''][Math.floor(rnd() * 5)], panetones: pan, sabor,
+          niveles: pr.detalle.map(x => (x.veces > 1 ? x.veces + '×' : '') + 'N' + x.min).join(' + '), mantequilleras: pr.mantequillera, cuchillos: pr.cuchillo, sobres: pr.sobres,
+          foto_boleta: '', validacion: v, nota_validacion: v === 'Observado' ? 'Boleta ilegible' : '' });
+        stock[p.id].mantequillera -= pr.mantequillera; stock[p.id].cuchillo -= pr.cuchillo; stock[p.id][sabor === 'Café' ? 'cafe' : 'cocoa'] -= pr.sobres;
+      }
+      if (rnd() < .08) incidencias.push({ fecha: f, hora: '15:20', punto: p.id, tipo_incidencia: 'Puesto cerrado / poco movimiento', detalle: 'Poco movimiento por la tarde', impulsadora: 'Impulsadora ' + p.mercado });
+    });
+  }
+  const st = {}; C.PUNTOS.forEach(p => { st[p.id] = {}; C.ITEMS.forEach(i => { const ing = inventario.filter(r => r.punto === p.id && r.item === i.k).reduce((a, r) => a + r.cantidad, 0); st[p.id][i.k] = { ingreso: ing, entregado: ing - stock[p.id][i.k], stock: stock[p.id][i.k] }; }); });
+  return { ok: true, generado: new Date().toLocaleString('sv', { timeZone: 'America/Lima' }), puntos: C.PUNTOS, niveles: C.NIVELES, meta: C.META_DIARIA, stock: st,
+    canjes, incidencias, asistencia, inventario, fecha_inicio: hoyL(5), hora_ingreso: '09:00', activos_hoy: [...new Set(asistencia.filter(a => a.fecha === hoyL()).map(a => a.punto))],
+    equipo: C.PUNTOS.map((p, i) => ({ nombre: 'Impulsadora ' + p.mercado, rol: 'impulsadora', punto: p.id, celular: i % 3 ? '9' + String(10000000 + i * 1234567).slice(0, 8) : '' })) };
+}
+
+cargar();
+setInterval(() => { if (!document.hidden && !$('#vDash').hidden) cargar(); }, 120000);
+</script>
+</body>
+</html>

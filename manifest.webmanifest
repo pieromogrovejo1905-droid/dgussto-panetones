@@ -1,0 +1,9 @@
+{
+  "name": "Canje Panetones D'gussto · Impulsadoras",
+  "short_name": "Canje D'gussto",
+  "start_url": "./app.html",
+  "display": "standalone",
+  "background_color": "#f3f4fb",
+  "theme_color": "#3b47e0",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3b47e0">
+<title>Canje D'gussto · Impulsadoras</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<script src="config.js"></script>
+<style>
+  :root{
+    --accent:#3b47e0; --accent-soft:#eceefd; --lime:#7db843; --dg:#8a1c1c; --gold:#c8952e;
+    --bg:#f3f4fb; --card:#fff; --ink:#0b1f4d; --ink2:#4a5275; --muted:#7d84a3; --line:#e1e4f3;
+    --ok:#1d7a46; --ok-soft:#e6f4ec; --warn:#9a5800; --warn-soft:#fdf1df; --err:#b42318; --err-soft:#fdecea;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0}
+  body{font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:env(safe-area-inset-bottom,0px)}
+  header{background:var(--accent);color:#fff;padding:calc(14px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px));position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-40px;top:-60px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.08)}
+  .hrow{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+  .hrow .free{height:34px}
+  .dgbox{background:#fff;border-radius:10px;padding:5px 9px;display:flex;align-items:center;font:800 15px/1 Georgia,"Times New Roman",serif;color:var(--dg);letter-spacing:.01em;white-space:nowrap}
+  .htt{flex:1;min-width:0}
+  .htt b{display:block;font-size:17px;line-height:1.2}
+  .htt span{font-size:12.5px;opacity:.85;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .net{font-size:12px;background:rgba(255,255,255,.16);border-radius:99px;padding:4px 10px;white-space:nowrap}
+  .net.off{background:#fff;color:var(--err)}
+  main{max-width:560px;margin:0 auto;padding:14px max(16px,env(safe-area-inset-right,0px)) 32px max(16px,env(safe-area-inset-left,0px))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+  h2{font-size:17px;margin:0 0 4px}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 12px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .stat{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+  .stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+  .stat b small{font-size:14px;color:var(--muted);font-weight:500}
+  .stat span{font-size:12px;color:var(--ink2)}
+  .meta{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+  .meta i{display:block;height:100%;background:var(--lime);border-radius:99px;transition:width .3s}
+  .stock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .stock div{background:var(--bg);border-radius:10px;padding:8px 4px;text-align:center}
+  .stock div.bajo{background:var(--err-soft);color:var(--err)}
+  .stock b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+  .stock span{font-size:11.5px;color:var(--ink2);line-height:1.2;display:block}
+  .stock div.bajo span{color:var(--err)}
+  .big{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:16px;padding:16px;margin-bottom:10px;font:inherit;color:inherit;cursor:pointer}
+  .big .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);flex:none;font-size:22px;font-weight:700}
+  .big.main{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .big.main .ic{background:rgba(255,255,255,.18);color:#fff}
+  .big b{display:block;font-size:16px}
+  .big span{font-size:13px;opacity:.8}
+  .big:disabled{opacity:.6;cursor:default}
+  .chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:99px}
+  .chip.ok{background:var(--ok-soft);color:var(--ok)} .chip.warn{background:var(--warn-soft);color:var(--warn)} .chip.err{background:var(--err-soft);color:var(--err)}
+  label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px;color:var(--ink2)}
+  input[type=text],input[type=password],input[type=number],input[type=tel],select,textarea{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid #cfd3ea;border-radius:12px;background:#fff;color:var(--ink)}
+  textarea{min-height:80px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+  .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .seg button{font:inherit;font-weight:600;padding:12px;border-radius:12px;border:1px solid #cfd3ea;background:#fff;color:var(--ink2);cursor:pointer}
+  .seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn{width:100%;border:0;border-radius:14px;background:var(--accent);color:#fff;font:inherit;font-weight:700;font-size:16px;padding:15px;cursor:pointer;margin-top:18px}
+  .btn:disabled{opacity:.55}
+  .foto{display:flex;align-items:center;gap:12px;border:1px dashed #b8bee0;border-radius:12px;padding:10px;cursor:pointer;background:#fafbff;margin-top:14px}
+  .foto img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:var(--line)}
+  .foto span{font-size:14px;color:var(--ink2)}
+  .foto input{display:none}
+  .calc{border-radius:14px;padding:14px;margin-top:14px;background:var(--accent-soft)}
+  .calc h3{margin:0 0 6px;font-size:13px;color:var(--ink2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .prem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+  .prem b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+  .prem span{font-size:12px;color:var(--ink2)}
+  .calc .t{font-size:13px;color:var(--ink2);margin-top:8px}
+  .calc .w{font-size:13px;color:var(--err);margin-top:8px;font-weight:600}
+  .reglas{font-size:13px;color:var(--ink2);margin:10px 0 0;padding-left:18px}
+  .reglas li{margin:2px 0}
+  .inv{display:grid;grid-template-columns:1fr 110px;gap:8px 10px;align-items:center;margin-top:8px}
+  .inv span{font-weight:600;color:var(--ink2);font-size:14px}
+  .inv small{display:block;color:var(--muted);font-weight:400}
+  .err{background:var(--err-soft);color:var(--err);padding:10px 12px;border-radius:12px;margin-top:12px;font-size:14px}
+  .hint{color:var(--muted);font-size:13px;margin-top:6px}
+  .item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+  .item:last-child{border-bottom:0}
+  .item small{color:var(--muted);display:block}
+  .back{border:0;background:none;font:inherit;color:var(--accent);font-weight:600;padding:4px 0 10px;cursor:pointer}
+  .toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-size:14px;z-index:50;max-width:90vw;text-align:center}
+  .demo{background:var(--warn-soft);color:var(--warn);font-size:13px;text-align:center;padding:8px 16px}
+  .salir{border:0;background:none;color:var(--muted);font:inherit;font-size:14px;text-decoration:underline;cursor:pointer;display:block;margin:18px auto 0}
+  .loginbg{background:var(--accent);border-radius:16px;padding:18px;color:#fff;margin-bottom:12px}
+  .loginbg h1{margin:0;font-size:22px}
+  .loginbg p{margin:4px 0 0;opacity:.9;font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo" id="demoBar" hidden>Modo demo: los registros se guardan solo en este celular.</div>
+<header>
+  <div class="hrow">
+    <img class="free" src="img/free-blanco.png" alt="Free">
+    <span class="dgbox">D'gussto</span>
+    <div class="htt"><b>Canje Panetones</b><span id="hSub">Impulsadoras</span></div>
+    <span class="net" id="net">En línea</span>
+  </div>
+</header>
+
+<main>
+  <!-- LOGIN -->
+  <section id="vLogin" hidden>
+    <div class="loginbg"><h1>Hola 👋</h1><p>Ingresa con el usuario de tu punto</p></div>
+    <form class="card" id="fLogin" autocomplete="on">
+      <label for="lUsuario" style="margin-top:0">Usuario</label>
+      <input id="lUsuario" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Ej. caqueta">
+      <label for="lClave">Contraseña</label>
+      <input id="lClave" type="password" autocomplete="current-password">
+      <div class="err" id="lErr" hidden></div>
+      <button class="btn" id="lBtn" type="submit">Ingresar</button>
+      <div class="hint" id="lDemo" hidden></div>
+    </form>
+  </section>
+
+  <!-- INICIO -->
+  <section id="vInicio" hidden>
+    <div class="card">
+      <h2 id="iHola">Hola</h2>
+      <p class="sub" id="iFecha"></p>
+      <div id="iPuntoSel" hidden><label for="iPunto" style="margin-top:0">Punto donde estás hoy</label><select id="iPunto"></select></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px" id="iChips"></div>
+      <div class="stats">
+        <div class="stat"><b><span id="sCanjes">0</span><small id="sMeta"> /10</small></b><span>Canjes hoy</span></div>
+        <div class="stat"><b id="sPan">0</b><span>Panetones hoy</span></div>
+        <div class="stat"><b id="sCola">0</b><span>Por enviar</span></div>
+      </div>
+      <div class="meta" aria-hidden="true"><i id="sBar" style="width:0"></i></div>
+    </div>
+    <div class="card">
+      <h2>Premios en el punto</h2>
+      <p class="sub" id="stSub">Lo que queda para entregar</p>
+      <div class="stock" id="stock"></div>
+    </div>
+    <button class="big" id="bAsis"><span class="ic">⏱</span><div><b id="bAsisT">Marcar entrada</b><span id="bAsisS">Selfie y ubicación al llegar al punto</span></div></button>
+    <button class="big main" id="bCanje"><span class="ic">+</span><div><b>Registrar canje</b><span>Panetones comprados, premio y foto de la boleta</span></div></button>
+    <button class="big" id="bInv" hidden><span class="ic">📦</span><div><b>Cargar premios</b><span>Ingreso o ajuste de cuchillos, mantequilleras, cocoa y café</span></div></button>
+    <button class="big" id="bInc"><span class="ic">!</span><div><b>Reportar incidencia</b><span>Sin premios, sin panetones, puesto cerrado…</span></div></button>
+    <button class="big" id="bHist"><span class="ic">☰</span><div><b>Mis registros de hoy</b><span id="bHistS">Canjes, asistencia e incidencias</span></div></button>
+    <button class="salir" id="bSalir">Cerrar sesión</button>
+  </section>
+
+  <!-- ASISTENCIA -->
+  <section id="vAsis" hidden>
+    <button class="back" data-back>← Volver</button>
+    <div class="card">
+      <h2 id="aTit">Marcar entrada</h2>
+      <p class="sub">Tómate una selfie en el punto. Se guarda la hora y tu ubicación.</p>
+      <label class="foto" for="aFoto" style="margin-top:0"><img id="aFotoPrev" alt=""><span id="aFotoTxt">Tomar selfie</span><input type="file" id="aFoto" accept="image/*" capture="user"></label>
+      <div class="hint" id="aGps">Buscando ubicación…</div>
+      <div class="err" id="aErr" hidden></div>
+      <button class="btn" id="aGo">Guardar</button>
+    </div>
+  </section>
+
+  <!-- CANJE -->
+  <section id="vCanje" hidden>
+    <button class="back" data-back>← Volver</button>
+    <div class="card">
+      <h2>Registrar canje</h2>
+      <p class="sub" id="cPunto"></p>
+      <label for="cPan" style="margin-top:0">Panetones comprados</label>
+      <input type="number" id="cPan" inputmode="numeric" min="1" step="1" placeholder="Ej. 6">
+      <label>Cocoa o café (elige uno)</label>
+      <div class="seg" id="cSabor"><button type="button" data-f="Cocoa">Cocoa 10 g</button><button type="button" data-f="Café">Café D'gussto</button></div>
+      <div class="calc" id="cCalc" hidden></div>
+      <ul class="reglas" id="cReglas"></ul>
+      <label for="cComp">Comprador (opcional)</label>
+      <input type="text" id="cComp" placeholder="Ej. Bodega Rosita">
+      <label class="foto" for="cFotoB"><img id="cFotoBPrev" alt=""><span id="cFotoBTxt">Foto de la boleta (obligatoria)</span><input type="file" id="cFotoB" accept="image/*" capture="environment"></label>
+      <label for="cNota">Nota (opcional)</label>
+      <input type="text" id="cNota" placeholder="Algo que debamos saber">
+      <div class="err" id="cErr" hidden></div>
+      <button class="btn" id="cGo">Guardar canje</button>
+    </div>
+  </section>
+
+  <!-- INVENTARIO (supervisor / coordinador) -->
+  <section id="vInv" hidden>
+    <button class="back" data-back>← Volver</button>
+    <div class="card">
+      <h2>Cargar premios</h2>
+      <p class="sub" id="vPunto"></p>
+      <div class="seg" id="vMov"><button type="button" data-f="Ingreso" class="on">Ingreso</button><button type="button" data-f="Ajuste">Ajuste</button></div>
+      <p class="hint" id="vMovTxt">Premios que llegan al punto. Escribe solo lo que llegó.</p>
+      <div class="inv" id="vItems"></div>
+      <label for="vNota">Nota <span id="vNotaReq">(opcional)</span></label>
+      <input type="text" id="vNota" placeholder="Ej. Entrega del almacén, guía 0012">
+      <div class="err" id="vErr" hidden></div>
+      <button class="btn" id="vGo">Guardar</button>
+    </div>
+  </section>
+
+  <!-- INCIDENCIA -->
+  <section id="vInc" hidden>
+    <button class="back" data-back>← Volver</button>
+    <div class="card">
+      <h2>Reportar incidencia</h2>
+      <label for="nTipo" style="margin-top:0">¿Qué pasó?</label>
+      <select id="nTipo"></select>
+      <label for="nDet">Detalle</label>
+      <textarea id="nDet" placeholder="Cuéntanos qué pasó y desde qué hora"></textarea>
+      <label class="foto" for="nFoto"><img id="nFotoPrev" alt=""><span id="nFotoTxt">Foto (opcional)</span><input type="file" id="nFoto" accept="image/*" capture="environment"></label>
+      <div class="err" id="nErr" hidden></div>
+      <button class="btn" id="nGo">Enviar incidencia</button>
+    </div>
+  </section>
+
+  <!-- HISTORIAL -->
+  <section id="vHist" hidden>
+    <button class="back" data-back>← Volver</button>
+    <div class="card"><h2>Mis registros de hoy</h2><p class="sub" id="hSubT"></p><div id="hList"></div></div>
+  </section>
+</main>
+
+<script>
+const C = window.DG, DEMO = !C.API_URL;
+const $ = s => document.querySelector(s);
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem('dg:' + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('dg:' + k, JSON.stringify(v)); } catch (e) { } },
+  del(k) { try { localStorage.removeItem('dg:' + k); } catch (e) { } },
+};
+const hoy = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Lima' });
+const hora = () => new Date().toLocaleTimeString('es-PE', { timeZone: 'America/Lima', hour: '2-digit', minute: '2-digit', hour12: false });
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+const fmt = n => Number(n || 0).toLocaleString('es-PE');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function toast(t) { const d = document.createElement('div'); d.className = 'toast'; d.textContent = t; document.body.appendChild(d); setTimeout(() => d.remove(), 3200); }
+function err(id, t) { const e = $(id); e.textContent = t || ''; e.hidden = !t; }
+
+let sesion = LS.get('sesion', null);
+let puntos = LS.get('puntos', C.PUNTOS);
+let niveles = LS.get('niveles', C.NIVELES);
+let meta = LS.get('meta', C.META_DIARIA);
+let stockSrv = LS.get('stock', null); // stock según el servidor (o demo)
+const esJefe = () => sesion && /^(supervisor|coordinador)/.test(sesion.rol);
+const puntoInfo = id => puntos.find(p => p.id === id) || { id, mercado: id, cliente: '', direccion: '' };
+const nombrePunto = p => p.mercado + (p.direccion ? ' · ' + p.direccion : '') + (p.cliente ? ' · ' + p.cliente : '');
+
+/* ---------- vistas ---------- */
+const VISTAS = ['vLogin', 'vInicio', 'vAsis', 'vCanje', 'vInv', 'vInc', 'vHist'];
+function ver(v) { VISTAS.forEach(x => $('#' + x).hidden = x !== v); window.scrollTo(0, 0); }
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { pintarInicio(); ver('vInicio'); });
+
+/* ---------- registros locales del día ---------- */
+function reg() { const r = LS.get('reg', { fecha: hoy(), items: [] }); return r.fecha === hoy() ? r : { fecha: hoy(), items: [] }; }
+function guardarLocal(item) { const r = reg(); r.items.push(item); LS.set('reg', r); }
+function puntoActual() { return esJefe() ? ($('#iPunto').value || LS.get('puntoSup', puntos[0].id)) : sesion.punto; }
+
+/* ---------- stock ---------- */
+function stockDemoInicial() {
+  const o = {}; puntos.forEach(p => { o[p.id] = {}; C.ITEMS.forEach(it => o[p.id][it.k] = { ingreso: 0, entregado: 0, stock: { mantequillera: 15, cuchillo: 40, cocoa: 120, cafe: 120 }[it.k] }); });
+  return o;
+}
+if (DEMO && !stockSrv) { stockSrv = stockDemoInicial(); LS.set('stock', stockSrv); }
+/** Stock visible = servidor − canjes aún no enviados + ingresos aún no enviados. */
+function stockPunto(id) {
+  const s = {}; C.ITEMS.forEach(it => s[it.k] = stockSrv && stockSrv[id] && stockSrv[id][it.k] ? Number(stockSrv[id][it.k].stock) : null);
+  if (DEMO) return s;
+  cola().filter(x => x.punto === id).forEach(x => {
+    if (x.tipo === 'canje') { const p = C.calcular(x.panetones, niveles); if (s.mantequillera !== null) { s.mantequillera -= p.mantequillera; s.cuchillo -= p.cuchillo; s[x.sabor === 'Café' ? 'cafe' : 'cocoa'] -= p.sobres; } }
+    if (x.tipo === 'inventario') C.ITEMS.forEach(it => { if (s[it.k] !== null && x.items[it.k]) s[it.k] += Number(x.items[it.k]); });
+  });
+  return s;
+}
+function ponerStock(id, st) { if (!st) return; stockSrv = stockSrv || {}; stockSrv[id] = st; LS.set('stock', stockSrv); }
+function demoMover(id, delta) { // solo modo demo: el teléfono lleva el stock
+  C.ITEMS.forEach(it => { if (delta[it.k]) stockSrv[id][it.k].stock = Number(stockSrv[id][it.k].stock) + delta[it.k]; }); LS.set('stock', stockSrv);
+}
+
+/* ---------- red y cola ---------- */
+function cola() { return LS.get('cola', []); }
+function pintarRed() { const on = navigator.onLine; $('#net').textContent = DEMO ? 'Demo' : on ? 'En línea' : 'Sin señal'; $('#net').classList.toggle('off', !on && !DEMO); }
+addEventListener('online', () => { pintarRed(); enviarCola(); });
+addEventListener('offline', pintarRed);
+async function api(body) {
+  const r = await fetch(C.API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) });
+  return r.json();
+}
+let enviando = false;
+async function enviarCola() {
+  if (DEMO || enviando || !navigator.onLine || !sesion) return;
+  enviando = true;
+  try {
+    let q = cola();
+    while (q.length) {
+      const it = q[0];
+      let res;
+      try { res = await api(Object.assign({}, it, { usuario: sesion.usuario, clave: sesion.clave })); } catch (e) { break; }
+      if (res.ok || res.code === 'val') {
+        if (!res.ok) toast('No se aceptó un registro: ' + res.error);
+        q = cola().filter(x => x.id !== it.id); LS.set('cola', q);
+        if (res.stock) ponerStock(it.punto, res.stock);
+        const r = reg(); const loc = r.items.find(x => x.id === it.id); if (loc) { loc.estado = res.ok ? 'enviado' : 'rechazado'; loc.motivo = res.error || ''; LS.set('reg', r); }
+      } else if (res.code === 'auth') { toast('Tu acceso cambió. Vuelve a ingresar.'); salir(); break; }
+      else break;
+    }
+  } finally { enviando = false; pintarInicio(); }
+}
+async function refrescarStock() {
+  if (DEMO || !navigator.onLine || !sesion || cola().length) return;
+  try { const r = await api({ tipo: 'stock', usuario: sesion.usuario, clave: sesion.clave }); if (r.ok) { stockSrv = r.stock; LS.set('stock', stockSrv); if (r.meta) { meta = r.meta; LS.set('meta', meta); } pintarInicio(); } } catch (e) { }
+}
+function encolar(item) {
+  item.id = item.id || uid(); item.capturado = new Date().toISOString();
+  guardarLocal(Object.assign({}, item, { foto: undefined, foto_boleta: undefined, estado: DEMO ? 'demo' : 'pendiente', hora: hora() }));
+  if (!DEMO) { const q = cola(); q.push(item); LS.set('cola', q); enviarCola(); }
+}
+setInterval(enviarCola, 30000);
+setInterval(refrescarStock, 120000);
+
+/* ---------- fotos y GPS ---------- */
+async function comprimir(file, max = 1280, q = 0.7) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', q);
+  } finally { URL.revokeObjectURL(url); }
+}
+const fotos = {};
+function campoFoto(id, txtOk) {
+  $('#' + id).addEventListener('change', async e => {
+    const f = e.target.files[0]; if (!f) return;
+    try { fotos[id] = await comprimir(f); $('#' + id + 'Prev').src = fotos[id]; $('#' + id + 'Txt').textContent = txtOk; }
+    catch (x) { toast('No se pudo leer la foto. Intenta otra vez.'); }
+  });
+}
+function limpiarFoto(id, txt) { delete fotos[id]; $('#' + id).value = ''; $('#' + id + 'Prev').removeAttribute('src'); $('#' + id + 'Txt').textContent = txt; }
+campoFoto('aFoto', 'Selfie lista · toca para cambiarla');
+campoFoto('cFotoB', 'Foto de la boleta lista · toca para cambiarla');
+campoFoto('nFoto', 'Foto lista · toca para cambiarla');
+let gps = null;
+function pedirGPS(cb) {
+  gps = null; if (cb === undefined) $('#aGps').textContent = 'Buscando ubicación…';
+  if (!navigator.geolocation) { if (cb === undefined) $('#aGps').textContent = 'Este celular no da ubicación. Igual puedes marcar.'; return; }
+  navigator.geolocation.getCurrentPosition(p => { gps = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy) }; if (cb === undefined) $('#aGps').textContent = `Ubicación lista (±${gps.acc} m)`; },
+    () => { if (cb === undefined) $('#aGps').textContent = 'No se pudo obtener la ubicación. Activa el GPS o marca igual.'; }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 60000 });
+}
+
+/* ---------- login ---------- */
+const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '');
+$('#fLogin').addEventListener('submit', async e => {
+  e.preventDefault(); err('#lErr');
+  const usuario = $('#lUsuario').value.trim(), clave = $('#lClave').value.trim();
+  if (!usuario || !clave) return err('#lErr', 'Escribe tu usuario y contraseña.');
+  if (DEMO) {
+    const u = norm(usuario), p = puntos.find(x => x.id === u), jefe = ['supervisor', 'coordinador'].includes(u);
+    if ((!p && !jefe) || clave.toLowerCase() !== C.DEMO_CLAVE) return err('#lErr', 'Usuario o contraseña incorrectos.');
+    sesion = { usuario: u, clave, nombre: jefe ? (u === 'supervisor' ? 'Supervisor' : 'Coordinador Free') : 'Impulsadora ' + p.mercado, punto: p ? p.id : '', rol: jefe ? u : 'impulsadora' };
+  } else {
+    $('#lBtn').disabled = true; $('#lBtn').textContent = 'Ingresando…';
+    try {
+      const r = await api({ tipo: 'login', usuario, clave });
+      if (!r.ok) return err('#lErr', r.error || 'Usuario o contraseña incorrectos.');
+      sesion = { usuario, clave, nombre: r.usuario.nombre, punto: r.usuario.punto, rol: r.usuario.rol };
+      if (r.puntos && r.puntos.length) { puntos = r.puntos; LS.set('puntos', puntos); }
+      if (r.niveles && r.niveles.length) { niveles = r.niveles; LS.set('niveles', niveles); }
+      if (r.meta) { meta = r.meta; LS.set('meta', meta); }
+      if (r.stock) { stockSrv = r.stock; LS.set('stock', stockSrv); }
+    } catch (x) { return err('#lErr', 'No hay conexión. Para el primer ingreso necesitas señal.'); }
+    finally { $('#lBtn').disabled = false; $('#lBtn').textContent = 'Ingresar'; }
+  }
+  LS.set('sesion', sesion); arrancar();
+});
+function salir() { LS.del('sesion'); sesion = null; $('#lClave').value = ''; ver('vLogin'); }
+$('#bSalir').onclick = () => { if (cola().length) { toast('Tienes registros por enviar. Espera a tener señal antes de salir.'); return; } salir(); };
+
+/* ---------- inicio ---------- */
+function pintarInicio() {
+  if (!sesion) return;
+  const id = puntoActual(), p = puntoInfo(id), items = reg().items.filter(x => x.punto === id);
+  const canjes = items.filter(x => x.tipo === 'canje');
+  $('#iHola').textContent = `Hola, ${sesion.nombre}`;
+  $('#iFecha').textContent = new Date().toLocaleDateString('es-PE', { timeZone: 'America/Lima', weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' + nombrePunto(p);
+  $('#hSub').textContent = p.mercado + (p.direccion ? ' · ' + p.direccion : '');
+  $('#sCanjes').textContent = canjes.length; $('#sMeta').textContent = ' /' + meta;
+  $('#sBar').style.width = Math.min(100, canjes.length / meta * 100) + '%';
+  $('#sPan').textContent = fmt(canjes.reduce((s, x) => s + x.panetones, 0));
+  $('#sCola').textContent = DEMO ? '—' : cola().length;
+  const asis = items.filter(x => x.tipo === 'asistencia');
+  const ent = asis.find(x => x.marca === 'Entrada'), sal = asis.find(x => x.marca === 'Salida');
+  const chips = [ent ? `<span class="chip ok">Entrada ${ent.hora}</span>` : '<span class="chip warn">Falta marcar entrada</span>'];
+  if (sal) chips.push(`<span class="chip ok">Salida ${sal.hora}</span>`);
+  if (canjes.length >= meta) chips.push('<span class="chip ok">Meta del día cumplida</span>');
+  $('#iChips').innerHTML = chips.join('');
+  $('#bAsisT').textContent = !ent ? 'Marcar entrada' : !sal ? 'Marcar salida' : 'Asistencia completa';
+  $('#bAsisS').textContent = !ent ? 'Selfie y ubicación al llegar al punto' : !sal ? 'Selfie y ubicación al terminar la jornada' : `Entrada ${ent.hora} · Salida ${sal.hora}`;
+  $('#bAsis').disabled = !!(ent && sal);
+  $('#bHistS').textContent = `${canjes.length} canjes · ${asis.length} marcas · ${items.filter(x => x.tipo === 'incidencia').length} incidencias`;
+  const s = stockPunto(id);
+  $('#stock').innerHTML = C.ITEMS.map(it => {
+    const v = s[it.k], bajo = v !== null && v <= (C.STOCK_BAJO[it.k] || 0);
+    return `<div class="${bajo ? 'bajo' : ''}"><b>${v === null ? '—' : fmt(v)}</b><span>${it.n}</span></div>`;
+  }).join('');
+  const bajos = C.ITEMS.filter(it => s[it.k] !== null && s[it.k] <= (C.STOCK_BAJO[it.k] || 0));
+  $('#stSub').textContent = bajos.length ? `Quedan pocos: ${bajos.map(b => b.n.toLowerCase()).join(', ')}. Avisa al supervisor.` : 'Lo que queda para entregar';
+}
+function arrancar() {
+  $('#demoBar').hidden = !DEMO; pintarRed();
+  if (!sesion) {
+    $('#lDemo').hidden = !DEMO;
+    $('#lDemo').innerHTML = `Demo: usuario <b>${puntos.map(p => p.id).join('</b>, <b>')}</b>, <b>supervisor</b> o <b>coordinador</b> · contraseña <b>${C.DEMO_CLAVE}</b>`;
+    ver('vLogin'); return;
+  }
+  $('#iPuntoSel').hidden = !esJefe(); $('#bInv').hidden = !esJefe();
+  if (esJefe()) {
+    $('#iPunto').innerHTML = puntos.map(p => `<option value="${esc(p.id)}">${esc(nombrePunto(p))}</option>`).join('');
+    $('#iPunto').value = LS.get('puntoSup', puntos[0].id); if (!$('#iPunto').value) $('#iPunto').value = puntos[0].id;
+  }
+  pintarInicio(); ver('vInicio'); enviarCola(); refrescarStock();
+}
+$('#iPunto').onchange = () => { LS.set('puntoSup', $('#iPunto').value); pintarInicio(); };
+
+/* ---------- asistencia ---------- */
+let marca = 'Entrada';
+$('#bAsis').onclick = () => {
+  const asis = reg().items.filter(x => x.tipo === 'asistencia' && x.punto === puntoActual());
+  marca = asis.some(x => x.marca === 'Entrada') ? 'Salida' : 'Entrada';
+  $('#aTit').textContent = 'Marcar ' + marca.toLowerCase(); err('#aErr'); limpiarFoto('aFoto', 'Tomar selfie'); pedirGPS(); ver('vAsis');
+};
+$('#aGo').onclick = () => {
+  if (!fotos.aFoto) return err('#aErr', 'Falta la selfie.');
+  if (!gps && !confirm('No tenemos tu ubicación. ¿Marcar igual?')) return;
+  encolar({ tipo: 'asistencia', marca, punto: puntoActual(), foto: fotos.aFoto, lat: gps && gps.lat, lng: gps && gps.lng, acc: gps && gps.acc });
+  toast(`${marca} marcada a las ${hora()}`); pintarInicio(); ver('vInicio');
+};
+
+/* ---------- canje ---------- */
+function segmento(id, fn) { $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; [...$(id).children].forEach(x => x.classList.toggle('on', x === b)); fn && fn(b.dataset.f); }); }
+function segValor(id) { const b = $(id).querySelector('.on'); return b ? b.dataset.f : ''; }
+function segPoner(id, f) { [...$(id).children].forEach(x => x.classList.toggle('on', x.dataset.f === f)); }
+segmento('#cSabor', pintarCalculo);
+$('#cPan').addEventListener('input', pintarCalculo);
+function faltantes(p, sabor) {
+  const s = stockPunto(puntoActual()), f = [];
+  const k = sabor === 'Café' ? 'cafe' : 'cocoa';
+  if (s.mantequillera !== null && p.mantequillera > s.mantequillera) f.push(`mantequilleras (quedan ${s.mantequillera})`);
+  if (s.cuchillo !== null && p.cuchillo > s.cuchillo) f.push(`cuchillos (quedan ${s.cuchillo})`);
+  if (sabor && s[k] !== null && p.sobres > s[k]) f.push(`${sabor.toLowerCase()} (quedan ${s[k]})`);
+  return f;
+}
+function pintarCalculo() {
+  const n = parseInt($('#cPan').value, 10) || 0, sabor = segValor('#cSabor'), c = $('#cCalc');
+  if (!n) { c.hidden = true; return; }
+  const p = C.calcular(n, niveles), f = faltantes(p, sabor);
+  const det = p.detalle.map(d => `${d.veces > 1 ? d.veces + ' × ' : ''}premio de ${d.min}`).join(' + ');
+  c.hidden = false;
+  c.innerHTML = `<h3>Entrega</h3><div class="prem"><div><b>${p.mantequillera}</b><span>Mantequilleras</span></div><div><b>${p.cuchillo}</b><span>Cuchillos</span></div><div><b>${p.sobres}</b><span>${sabor ? (sabor === 'Café' ? 'Café' : 'Cocoa') : 'Cocoa o café'}</span></div></div>` +
+    `<div class="t">${n} ${n > 1 ? 'panetones' : 'panetón'} = ${det}</div>` + (f.length ? `<div class="w">No alcanza el stock: ${f.join(', ')}.</div>` : '');
+}
+$('#cReglas').innerHTML = C.NIVELES.slice().sort((a, b) => a.min - b.min).map(n => `<li><b>${n.min === 1 ? '1 panetón' : n.min === 2 ? '2 a 5 panetones' : n.min + ' panetones'}</b>: ${n.texto}</li>`).join('') + '<li>Más de 6: cada 6 suma el premio de 6 y lo que sobra suma su premio.</li>';
+$('#bCanje').onclick = () => {
+  const ent = reg().items.some(x => x.tipo === 'asistencia' && x.marca === 'Entrada' && x.punto === puntoActual());
+  if (!ent) toast('Recuerda marcar tu entrada.');
+  const p = puntoInfo(puntoActual());
+  $('#cPunto').textContent = nombrePunto(p) + ' · ' + hora();
+  $('#cPan').value = ''; $('#cComp').value = ''; $('#cNota').value = ''; err('#cErr'); segPoner('#cSabor', '');
+  limpiarFoto('cFotoB', 'Foto de la boleta (obligatoria)'); pintarCalculo(); pedirGPS(false); ver('vCanje');
+};
+$('#cGo').onclick = () => {
+  const id = puntoActual(), n = parseInt($('#cPan').value, 10) || 0, sabor = segValor('#cSabor');
+  if (!n || n < 1) return err('#cErr', 'Escribe cuántos panetones compró.');
+  if (!sabor) return err('#cErr', 'Elige si entregaste cocoa o café.');
+  if (!fotos.cFotoB) return err('#cErr', 'Falta la foto de la boleta.');
+  const p = C.calcular(n, niveles), f = faltantes(p, sabor);
+  if (f.length && !confirm(`Según el sistema no alcanzan: ${f.join(', ')}.\n¿Igual entregaste el premio completo?`)) return;
+  encolar({ tipo: 'canje', punto: id, panetones: n, sabor, comprador: $('#cComp').value.trim(), nota: $('#cNota').value.trim(),
+    foto_boleta: fotos.cFotoB, lat: gps && gps.lat, lng: gps && gps.lng,
+    mantequilleras: p.mantequillera, cuchillos: p.cuchillo, sobres: p.sobres });
+  if (DEMO) demoMover(id, { mantequillera: -p.mantequillera, cuchillo: -p.cuchillo, [sabor === 'Café' ? 'cafe' : 'cocoa']: -p.sobres });
+  toast(`Canje guardado · ${n} panetones`); pintarInicio(); ver('vInicio');
+};
+
+/* ---------- inventario ---------- */
+$('#vItems').innerHTML = C.ITEMS.map(it => `<span>${it.n}<small id="vAct_${it.k}"></small></span><input type="number" inputmode="numeric" step="1" id="vIt_${it.k}" placeholder="0">`).join('');
+segmento('#vMov', f => {
+  $('#vMovTxt').textContent = f === 'Ajuste' ? 'Corrige el stock: usa números negativos para restar (ej. −2 si se dañaron 2). Escribe el motivo.' : 'Premios que llegan al punto. Escribe solo lo que llegó.';
+  $('#vNotaReq').textContent = f === 'Ajuste' ? '(obligatoria)' : '(opcional)';
+});
+$('#bInv').onclick = () => {
+  const id = puntoActual(), s = stockPunto(id);
+  $('#vPunto').textContent = nombrePunto(puntoInfo(id));
+  C.ITEMS.forEach(it => { $('#vIt_' + it.k).value = ''; $('#vAct_' + it.k).textContent = s[it.k] === null ? '' : `Hay ${fmt(s[it.k])}`; });
+  segPoner('#vMov', 'Ingreso'); $('#vMovTxt').textContent = 'Premios que llegan al punto. Escribe solo lo que llegó.'; $('#vNotaReq').textContent = '(opcional)';
+  $('#vNota').value = ''; err('#vErr'); ver('vInv');
+};
+$('#vGo').onclick = () => {
+  const mov = segValor('#vMov') || 'Ingreso', items = {};
+  C.ITEMS.forEach(it => { const v = parseInt($('#vIt_' + it.k).value, 10); if (v) items[it.k] = v; });
+  if (!Object.keys(items).length) return err('#vErr', 'Escribe al menos una cantidad.');
+  if (mov === 'Ingreso' && Object.values(items).some(v => v < 0)) return err('#vErr', 'En un ingreso las cantidades van en positivo.');
+  const nota = $('#vNota').value.trim();
+  if (mov === 'Ajuste' && !nota) return err('#vErr', 'Escribe el motivo del ajuste.');
+  const id = puntoActual();
+  encolar({ tipo: 'inventario', punto: id, movimiento: mov, items, nota });
+  if (DEMO) demoMover(id, items);
+  toast(mov === 'Ingreso' ? 'Ingreso de premios guardado' : 'Ajuste guardado'); pintarInicio(); ver('vInicio');
+};
+
+/* ---------- incidencia ---------- */
+$('#nTipo').innerHTML = C.INCIDENCIAS.map(t => `<option>${t}</option>`).join('');
+$('#bInc').onclick = () => { $('#nDet').value = ''; err('#nErr'); limpiarFoto('nFoto', 'Foto (opcional)'); ver('vInc'); };
+$('#nGo').onclick = () => {
+  const tipo = $('#nTipo').value, det = $('#nDet').value.trim();
+  if (tipo === 'Otro' && !det) return err('#nErr', 'Cuéntanos qué pasó.');
+  encolar({ tipo: 'incidencia', punto: puntoActual(), tipo_incidencia: tipo, detalle: det, foto: fotos.nFoto || '' });
+  toast('Incidencia enviada'); pintarInicio(); ver('vInicio');
+};
+
+/* ---------- historial ---------- */
+$('#bHist').onclick = () => {
+  const items = reg().items.slice().reverse();
+  const est = x => x.estado === 'enviado' ? '<span class="chip ok">Enviado</span>' : x.estado === 'rechazado' ? '<span class="chip err">Rechazado</span>' : x.estado === 'demo' ? '<span class="chip warn">Demo</span>' : '<span class="chip warn">Por enviar</span>';
+  $('#hSubT').textContent = DEMO ? 'Modo demo: nada se envía.' : `${cola().length} por enviar`;
+  $('#hList').innerHTML = items.length ? items.map(x => {
+    const lugar = esc(puntoInfo(x.punto).mercado);
+    const t = x.tipo === 'canje' ? `Canje · ${x.panetones} panetones<small>${x.mantequilleras} mantequ. · ${x.cuchillos} cuch. · ${x.sobres} ${esc(x.sabor).toLowerCase()} · ${esc(x.comprador || 'sin nombre')} · ${lugar}</small>`
+      : x.tipo === 'asistencia' ? `${x.marca}<small>${lugar}</small>`
+      : x.tipo === 'inventario' ? `${x.movimiento} de premios<small>${C.ITEMS.filter(i => x.items[i.k]).map(i => `${x.items[i.k]} ${i.n.toLowerCase()}`).join(' · ')} · ${lugar}</small>`
+      : `${esc(x.tipo_incidencia)}<small>${esc(x.detalle || '')}</small>`;
+    return `<div class="item"><div><b>${x.hora}</b> · ${t}${x.motivo ? `<small style="color:var(--err)">${esc(x.motivo)}</small>` : ''}</div><div>${est(x)}</div></div>`;
+  }).join('') : '<p class="sub">Todavía no hay registros hoy.</p>';
+  ver('vHist');
+};
+
+if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+arrancar();
+</script>
+</body>
+</html>
