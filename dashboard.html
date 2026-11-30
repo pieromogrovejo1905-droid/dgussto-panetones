@@ -28,7 +28,7 @@ header::after{content:"";position:absolute;left:46%;bottom:-30px;width:56px;heig
 .brand{display:flex;align-items:center;gap:16px}
 .brand img{height:42px;display:block}
 .brand .sep{width:1px;height:42px;background:rgba(255,255,255,.4)}
-.dgbox{background:#fff;border-radius:10px;padding:7px 11px;font:800 18px/1 Georgia,"Times New Roman",serif;color:var(--dg)}
+.dgbox{background:#fff;border-radius:12px;padding:3px 8px;display:inline-flex;align-items:center;flex:none}.dgbox img{height:50px;width:auto;display:block}
 .kick{font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600}
 .brand b{font:700 22px/1.15 system-ui,sans-serif;display:block;letter-spacing:-.01em}
 .badge-int{display:inline-block;font:600 11px system-ui;letter-spacing:.06em;text-transform:uppercase;background:var(--lime);color:#0b1f4d;border-radius:99px;padding:3px 8px;margin-left:8px;vertical-align:middle}
@@ -102,7 +102,7 @@ a.lk{color:var(--accent);text-decoration:none;font-weight:600}
 
 <section class="login" id="vLogin" hidden>
   <form class="lbox" id="fLogin">
-    <div style="display:flex;align-items:center;gap:12px"><img src="img/free-azul.png" alt="Free" style="height:34px"><span class="dgbox" style="border:1px solid var(--line)">D'gussto</span></div>
+    <div style="display:flex;align-items:center;gap:12px"><img src="img/free-azul.png" alt="Free" style="height:34px"><span class="dgbox" style="border:1px solid var(--line)"><img src="img/dgussto.png" alt="D'gussto"></span></div>
     <h1 id="lTit">Canje Panetones D'gussto</h1>
     <p id="lSub">Avance de la campaña en vivo</p>
     <label for="lU">Usuario</label><input id="lU" type="text" autocomplete="username" autocapitalize="none">
@@ -116,7 +116,7 @@ a.lk{color:var(--accent);text-decoration:none;font-weight:600}
 <div id="vDash" hidden>
 <header class="gut">
   <div class="wrap hwrap">
-    <div class="brand"><img src="img/free-blanco.png" alt="Free"><span class="sep"></span><span class="dgbox">D'gussto</span>
+    <div class="brand"><img src="img/free-blanco.png" alt="Free"><span class="sep"></span><span class="dgbox"><img src="img/dgussto.png" alt="D'gussto"></span>
       <div><span class="kick">Free × D'gussto</span><b>Canje Panetones<span class="badge-int" id="bInt" hidden>Interno Free</span></b></div></div>
     <div class="hright"><span class="pill"><i></i><span id="hUpd">Cargando…</span></span><button class="hbtn" id="bRef">Actualizar</button><button class="hbtn" id="bOut">Salir</button></div>
   </div>
@@ -207,7 +207,7 @@ async function cargar() {
     if (DEMO) D = demo();
     else if (INTERNO) { D = await post({ tipo: 'datos_interno', usuario: cred.usuario, clave: cred.clave }); }
     else { const r = await fetch(C.API_URL + '?action=data&k=' + encodeURIComponent(cred)); D = await r.json(); }
-    if (!D.ok) { localStorage.removeItem(KEY); return verLogin(D.error || 'Vuelve a ingresar.'); }
+    if (!D.ok) { const r = D; D = null; localStorage.removeItem(KEY); return verLogin(INTERNO || k ? (r.error || 'Vuelve a ingresar.') : ''); }
     mostrar();
   } catch (x) { if (D) { $('#hUpd').textContent = 'Sin conexión · datos anteriores'; } else verLogin('No hay conexión. Intenta de nuevo.'); }
 }
