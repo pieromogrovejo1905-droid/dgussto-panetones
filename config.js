@@ -2,7 +2,7 @@
 window.DG = {
   // URL de la app web de Apps Script (termina en /exec).
   // Vacío = modo demo: la app guarda todo solo en el celular y el dashboard muestra datos de ejemplo.
-  API_URL: '',
+  API_URL: 'https://script.google.com/macros/s/AKfycbz4uBNDfB1-fwZ3X7SmmGUuG1iDz5Xh-jEKGzR6rK4OokXPMrQ9hhYilQAAfizzNw9U/exec',
 
   CAMPANA: "Canje Panetones D'gussto",
   META_DIARIA: 10, // canjes por punto al día (el backend manda la vigente, hoja Config)
